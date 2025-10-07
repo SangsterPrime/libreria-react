@@ -1,0 +1,15 @@
+/* Neutralizado: estilos base de plantilla Vite no usados en este proyecto */
+:root { all: unset; }
+
+/* Enlaces manejados por global.css */
+a, a:hover { all: unset; }
+
+/* Body y layout manejados por global.css */
+body { all: unset; }
+
+/* Tipografías gestionadas por global.css */
+h1 { all: unset; }
+
+button, button:hover, button:focus, button:focus-visible { all: unset; }
+
+/* Media queries de la plantilla eliminadas */

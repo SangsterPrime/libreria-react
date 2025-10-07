@@ -1,0 +1,9 @@
+/* Copia aquí el contenido de tu archivo original:
+   C:\Users\sangs\OneDrive\Escritorio\evaluacion\Libreria\Libreria\assets\css\styleNosotros.css */
+
+/* Nosotros */
+.card-title { margin-bottom: .5rem; color: #e8edf3; font-weight: 700; }
+.card-text { line-height: 1.6; color: #dbe2ea; }
+/* Listas dentro de tarjetas (Valores): sin viñetas */
+.card ul { list-style: none; padding-left: 0; margin: 0; color: #e6e9ef; }
+.card ul li { margin-bottom: .25rem; }

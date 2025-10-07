@@ -1,0 +1,92 @@
+:root{
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #0ea5e9;
+  --primary-600: #0284c7;
+  --success: #16a34a;
+  --radius: 12px;
+  /* Altura estándar de la navbar fija */
+  --nav-h: 64px;
+  /* Altura base esperada del footer (puede crecer si hay más contenido) */
+  --footer-h: 72px;
+}
+
+html, body { height: 100%; }
+body{
+  background: linear-gradient(180deg, var(--bg), #111827 60%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Desplaza todo el contenido por debajo de la barra fija */
+  padding-top: var(--nav-h);
+}
+
+.container { padding-block: 1rem; }
+/* Enlace para saltar al contenido (a11y) */
+.skip-link{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+.skip-link:focus{ left: 8px; top: calc(var(--nav-h) + 8px); width:auto; height:auto; padding:6px 10px; background:#111827; color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:8px; z-index:4000; }
+/* Asegurar que zonas de resultados ocupen ancho completo y no se apilen verticalmente carácter a carácter */
+output{ display: block; width: 100%; }
+.resultadoBusqueda .row{ margin-left: 0; margin-right: 0; }
+.resultadoBusqueda .card .card-text{ line-height: 1.4; }
+
+/* Layout principal: ocupa el alto de la ventana menos navbar y footer */
+.app-main{
+  min-height: calc(100vh - var(--nav-h) - var(--footer-h));
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Tarjetas y superficies */
+.card { background: var(--surface); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); }
+.card .card-title{ color:#fff; }
+.card .card-text{ color: var(--muted); }
+/* Títulos y labels más legibles */
+.card h3, .card h5, main > h2, .form-label{ color: #e8edf3; font-weight: 600; }
+label, .form-text{ color: #cbd5e1; }
+input::placeholder{ color: #9aa5b1; }
+
+/* Botones */
+.btn-primary{ background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover{ background: var(--primary-600); border-color: var(--primary-600); }
+.btn-success{ background: var(--success); border-color: var(--success); }
+
+/* Estilos de enlaces del menú (estilos visuales del contenedor van en styleindex.css) */
+.menu a{ color: #e5e7eb; text-decoration: none; padding: .25rem .5rem; border-radius: 8px; }
+.menu a:hover{ background: rgba(255,255,255,.06); }
+.menu a.active{ background: rgba(14,165,233,.15); color: #e0f2fe; }
+/* Navbar scrollable horizontal en móviles si hay muchos links */
+.menu{ overflow-x:auto; }
+.menu::-webkit-scrollbar{ height: 6px; }
+.menu::-webkit-scrollbar-thumb{ background: rgba(255,255,255,.12); border-radius: 8px; }
+
+/* Hero ya definido en styleindex.css, aquí afinamos tipografías */
+.hero .display-5{ letter-spacing: .2px; }
+
+/* Utilidades */
+.text-muted{ color: var(--muted) !important; }
+.rounded-3{ border-radius: var(--radius) !important; }
+/* Focus visible consistente */
+:focus-visible{ outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* Formularios de Usuario */
+.form input.form-control, .form select.form-select{ background: #0b1220; color: var(--text); border: 1px solid rgba(255,255,255,.12); }
+.form input.form-control:focus, .form select.form-select:focus{ border-color: var(--primary); box-shadow: 0 0 0 .2rem rgba(14,165,233,.15); }
+.card.p-3{ border: 1px solid rgba(255,255,255,.08); }
+
+/* Listas de valores (Nosotros) */
+.card ul{ color: #e6e9ef; }
+.card ul li{ padding: 2px 0; }
+
+/* Footer básico */
+.footer{ background: rgba(255,255,255,.04); border-top: 1px solid rgba(255,255,255,.08); }
+.footer .footer-contenido{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; padding: 16px; }
+.footer .footer-bottom{ padding: 8px 16px; border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); text-align: center; }
+
+/* Mejoras de legibilidad del buscador */
+.buscador .d-flex{ flex-wrap: wrap; justify-content: center; }
+.buscador input.form-control{ min-width: 240px; width: min(520px, 100%); }
